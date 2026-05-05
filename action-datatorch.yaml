@@ -1,0 +1,36 @@
+$schema: http://datatorch.io/schema/action.v1.json
+
+name: YOLO Inference
+description: Runs a YOLO model (best.pt) on a given image and returns detections.
+inputs:
+  imagePath:
+    type: string
+    required: true
+    description: Absolute path to image (must reside inside the agent directory).
+  fileId:
+    type: string
+    description: >
+      DataTorch file id to attach annotations to. If omitted, detections are only
+      emitted as outputs and not written back to the project.
+  project:
+    type: string
+    description: >
+      Project reference (e.g. "login/slug") used to look up labels by name.
+      Required when fileId is provided.
+  weights:
+    type: string
+    default: best.pt
+    description: Path to YOLO weights file. Relative paths resolve to the action directory.
+  conf:
+    type: float
+    default: 0.25
+    description: Confidence threshold for detections.
+outputs:
+  detections:
+    type: array
+    description: >
+      List of detections. Each detection is an object with `label`, `classId`,
+      `confidence`, and `bbox` ([x1, y1, x2, y2]).
+runs:
+  using: python
+  main: entry.py
